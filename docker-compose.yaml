@@ -1,0 +1,24 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: danmaku_redis
+    ports:
+      - "6381:6379"
+    restart: always
+
+  mysql:
+    image: mysql:8.4
+    container_name: danmaku_mysql
+    ports:
+      - "127.0.0.1:3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root  
+      MYSQL_DATABASE: danmaku_db  
+    restart: always
+
+  kafka:
+    image: apache/kafka:4.0.0
+    container_name: danmaku_kafka
+    ports:
+      - "127.0.0.1:9092:9092"
+    restart: always
